@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<p class="intro">{{ site.description }}</p>
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in by_year %}
+  <h2 class="year">{{ year.name }}</h2>
+  <ul class="post-list">
+    {% for p in year.items %}
+      <li>
+        <time>{{ p.date | date: "%m.%d" }}</time>
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {% if p.categories.size > 0 %}<span class="cat">{{ p.categories | join: ", " }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+{% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}

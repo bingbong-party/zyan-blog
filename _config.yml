@@ -1,0 +1,29 @@
+# 블로그 기본 설정 — 제목/설명/주소만 바꾸면 됩니다.
+title: 공부 기록
+description: 매일 조금씩 배운 것을 적는 곳
+author: ""                # 이름 (비워 두면 표시 안 함)
+github_username: "bingbong-party"     # GitHub 아이디 (하단 링크용)
+
+# GitHub Pages 주소
+#  - 저장소 이름이 <아이디>.github.io 이면 baseurl: ""
+#  - 다른 이름(예: study-blog)이면 baseurl: "/study-blog"
+url: "https://bingbong-party.github.io"
+baseurl: "/zyan-blog"
+
+lang: ko
+timezone: Asia/Seoul
+permalink: /posts/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - TEMPLATE.md
