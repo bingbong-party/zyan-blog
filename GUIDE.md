@@ -59,3 +59,11 @@ assets/css/    스타일
 _config.yml    블로그 제목·주소 설정
 TEMPLATE.md    새 글 템플릿
 ```
+
+## 로컬 미리보기
+
+```powershell
+bundle exec jekyll serve --livereload --drafts
+```
+
+→ http://127.0.0.1:4000/zyan-blog/ (파일 저장하면 자동 새로고침, `_drafts/` 글도 보임)
