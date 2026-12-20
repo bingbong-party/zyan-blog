@@ -94,6 +94,7 @@ pre code { background: none; padding: 0; }
 .profile-card .email { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
 .profile-card .links { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; }
 .profile-card .links .text { color: var(--muted); }
+.profile-card .links a::after { content: "↗"; margin-left: 3px; font-size: .85em; }
 
 /* 글 한 줄: (뱃지) 제목 ……… 날짜 */
 .post-rows { list-style: none; padding: 0; margin: 0; }
