@@ -87,7 +87,7 @@ pre code { background: none; padding: 0; }
 .post-row { display: grid; grid-template-columns: 13em minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline;
   padding: 10px 0; border-bottom: 1px solid var(--line); }
 .post-row[hidden] { display: none; }
-.post-row .label-col { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-row .label-col { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; letter-spacing: -0.03em; }
 .post-row .title { color: var(--fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .post-row time { color: var(--muted); font-size: .95rem; }
 @media (max-width: 640px) {
