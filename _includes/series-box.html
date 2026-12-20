@@ -4,9 +4,11 @@
   {% if s %}
   <details class="series-box" open>
     <summary>
-      <span class="eyebrow">시리즈</span>
-      <a href="{{ s.url | relative_url }}">{{ s.title }}</a>
-      {% for p in sp %}{% if p.url == page.url %}<span class="muted">· {{ forloop.index }} / {{ sp.size }}</span>{% endif %}{% endfor %}
+      <span class="series-box-label">시리즈</span>
+      <span class="series-box-title">
+        <a href="{{ s.url | relative_url }}">{{ s.title }}</a>
+        {% for p in sp %}{% if p.url == page.url %}<span class="muted">{{ forloop.index }} / {{ sp.size }}</span>{% endif %}{% endfor %}
+      </span>
     </summary>
     <ol>
       {% for p in sp %}
