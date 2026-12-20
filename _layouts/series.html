@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign posts = site.posts | where: "series", page.slug | sort: "date" %}
 <article class="series-page">
-  <p class="eyebrow">시리즈 <span class="badge">{{ page.status | default: "진행 중" }}</span></p>
+  <p class="eyebrow">시리즈 {% include status-badge.html status=page.status %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
   <div class="content">{{ content }}</div>

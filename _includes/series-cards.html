@@ -3,7 +3,7 @@
   {% for s in all_series %}
     {% assign sp = site.posts | where: "series", s.slug %}
     <a class="series-card" href="{{ s.url | relative_url }}">
-      <span class="badge">{{ s.status | default: "진행 중" }}</span>
+      {% include status-badge.html status=s.status %}
       <h3>{{ s.title }}</h3>
       {% if s.description %}<p>{{ s.description }}</p>{% endif %}
       <span class="muted small">

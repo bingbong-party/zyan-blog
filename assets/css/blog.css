@@ -166,3 +166,8 @@ pre code { background: none; padding: 0; }
   .is-home .side { display: block; margin-bottom: 32px; }
   .profile-card { position: static; }
 }
+
+/* 시리즈 상태 뱃지 (시리즈 색 = 보라) */
+.badge-status { border-color: var(--series); color: var(--series); background: transparent; }
+.badge-status.is-done { background: var(--series); color: var(--bg); }
+.badge-status.is-planned { border-color: var(--line); color: var(--muted); }
