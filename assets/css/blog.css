@@ -21,7 +21,7 @@ a:hover { text-decoration: underline; }
   grid-template-areas: "header header" "side main" "footer footer"; }
 .site-header { grid-area: header; }
 .site-footer { grid-area: footer; margin: 72px 0 0; padding: 20px 0 36px; border-top: 1px solid var(--line);
-  color: var(--muted); font-size: .8rem; text-align: center; }
+  color: var(--muted); font-size: .8rem; text-align: left; }
 .side { grid-area: side; }
 main { grid-area: main; min-width: 0; }
 .site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
