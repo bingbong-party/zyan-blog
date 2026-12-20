@@ -25,9 +25,6 @@ layout: default
         · <a class="cat" href="{{ '/posts/' | relative_url }}?f={{ cf | uri_escape }}">{{ c }}</a>
       {% endfor %}
     </p>
-    {% if page.tags.size > 0 %}
-      <p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>
-    {% endif %}
   </header>
   {% include series-box.html %}
   <div class="content">
