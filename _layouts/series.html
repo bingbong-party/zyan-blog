@@ -13,7 +13,7 @@ layout: default
     <ol class="series-toc">
       {% for p in posts %}
         <li>
-          <span class="no">{{ p.order | default: forloop.index }}</span>
+          <span class="no">{{ forloop.index }}</span>
           <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
           <time>{{ p.date | date: "%Y.%m.%d" }}</time>
         </li>

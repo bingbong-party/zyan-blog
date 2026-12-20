@@ -78,7 +78,7 @@ bundle exec jekyll serve --livereload --drafts
 - 시리즈 정보 = `_series_infos/영문-이름.md` 파일 하나. 머리말(개요)만 쓰고 본문은 없음
   (`title`, `description`, `status: 진행 중|완료`). 시리즈끼리의 순서는 `_data/categories.yml`에서 정함
 - 실제 글은 `_posts/`에 쓰고 머리말에 `series: 영문-이름`과 `order: 1`(회차 번호) 추가
-- 회차 순서는 글의 `order` 순. 시리즈 글 안에는 목차 박스가 자동으로 붙고, 이전/다음 글도 같은 시리즈 안에서 이어짐
+- 회차 순서는 글의 `order` 순(작은 숫자가 앞, 0이나 건너뛴 숫자도 됨). 화면의 회차 번호는 `order` 값과 상관없이 항상 1부터 매김. 시리즈 글 안에는 목차 박스가 자동으로 붙고, 이전/다음 글도 같은 시리즈 안에서 이어짐
 
 ## 숨기기 (hide)
 
