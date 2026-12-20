@@ -23,11 +23,9 @@ permalink: /posts/
       {% endfor %}
     </div>
   </div>
-  <p class="filter-status">
-    <span id="filter-count"></span>
-    <button type="button" class="reset" id="filter-reset" hidden>선택 해제</button>
-  </p>
 </div>
+
+<p class="list-count"><span id="filter-count"></span></p>
 
 <ul class="post-rows" id="post-rows">
   {% for p in site.posts %}{% include post-row.html p=p %}{% endfor %}
@@ -41,7 +39,6 @@ permalink: /posts/
   var rows = Array.prototype.slice.call(document.querySelectorAll('#post-rows .post-row'));
   var empty = document.getElementById('empty');
   var count = document.getElementById('filter-count');
-  var reset = document.getElementById('filter-reset');
   var known = chips.map(function (c) { return c.dataset.filter; });
   var selected = [];
 
@@ -60,8 +57,7 @@ permalink: /posts/
       if (show) shown++;
     });
     empty.hidden = shown > 0 || rows.length === 0;
-    count.textContent = (selected.length ? selected.length + '개 선택 · ' : '전체 · ') + shown + '개 글';
-    reset.hidden = selected.length === 0;
+    count.textContent = shown + '개 글';
 
     var url = new URL(location.href);
     if (selected.length) url.searchParams.set('f', selected.join(',')); else url.searchParams.delete('f');
@@ -75,7 +71,6 @@ permalink: /posts/
       render();
     });
   });
-  reset.addEventListener('click', function () { selected = []; render(); });
 
   var q = new URLSearchParams(location.search).get('f');
   if (q) selected = q.split(',').filter(function (f) { return known.indexOf(f) !== -1; });
