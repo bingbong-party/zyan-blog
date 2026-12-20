@@ -1,8 +1,22 @@
 # 블로그 기본 설정 — 제목/설명/주소만 바꾸면 됩니다.
 title: 공부 기록
 description: 공부한 것과 일상을 차곡차곡 정리하는 곳
-author: ""                # 이름 (비워 두면 표시 안 함)
 github_username: "bingbong-party"     # GitHub 아이디 (하단 링크용)
+
+# 첫 화면 소개
+profile:
+  name: zyan                                   # 닉네임 또는 이름
+  avatar: https://github.com/bingbong-party.png   # 프로필 사진 주소 (비우면 안 보임)
+  bio: |
+    소개글을 여기에 적어 주세요.
+    여러 줄로 써도 됩니다.
+  links:                                       # url이 비어 있으면 안 보임
+    - label: GitHub
+      url: https://github.com/bingbong-party
+    - label: 포트폴리오
+      url: ""
+    - label: Email
+      url: ""                                  # 예: mailto:me@example.com
 
 # GitHub Pages 주소
 #  - 저장소 이름이 <아이디>.github.io 이면 baseurl: ""
@@ -13,6 +27,18 @@ baseurl: "/zyan-blog"
 lang: ko
 timezone: Asia/Seoul
 permalink: /posts/:year/:month/:day/:title/
+
+# 시리즈(연재): _series/ 폴더에 시리즈 하나당 md 하나
+collections:
+  series:
+    output: true
+    permalink: /series/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: series }
+    values: { layout: series }
 
 markdown: kramdown
 kramdown:

@@ -1,0 +1,18 @@
+{% if page.series %}
+  {% assign s = site.series | where: "slug", page.series | first %}
+  {% assign sp = site.posts | where: "series", page.series | sort: "date" %}
+  {% if s %}
+  <details class="series-box" open>
+    <summary>
+      <span class="eyebrow">시리즈</span>
+      <a href="{{ s.url | relative_url }}">{{ s.title }}</a>
+      {% for p in sp %}{% if p.url == page.url %}<span class="muted">· {{ forloop.index }} / {{ sp.size }}</span>{% endif %}{% endfor %}
+    </summary>
+    <ol>
+      {% for p in sp %}
+        <li{% if p.url == page.url %} class="current"{% endif %}><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+{% endif %}

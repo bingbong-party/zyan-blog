@@ -1,0 +1,15 @@
+{% assign all_series = site.series | sort: "order" %}
+<div class="series-grid">
+  {% for s in all_series %}
+    {% assign sp = site.posts | where: "series", s.slug %}
+    <a class="series-card" href="{{ s.url | relative_url }}">
+      <span class="badge">{{ s.status | default: "연재중" }}</span>
+      <h3>{{ s.title }}</h3>
+      {% if s.description %}<p>{{ s.description }}</p>{% endif %}
+      <span class="muted small">
+        {{ sp.size }}편{% if sp.size > 0 %} · 최근 {{ sp.first.date | date: "%Y.%m.%d" }}{% endif %}
+      </span>
+    </a>
+  {% endfor %}
+</div>
+{% if all_series.size == 0 %}<p class="muted">아직 시리즈가 없어요.</p>{% endif %}

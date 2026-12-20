@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign posts = site.posts | where: "series", page.slug | sort: "date" %}
+<article class="series-page">
+  <p class="eyebrow">시리즈 <span class="badge">{{ page.status | default: "연재중" }}</span></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  <div class="content">{{ content }}</div>
+
+  <h2 class="section-title">회차 <small>{{ posts.size }}편</small></h2>
+  {% if posts.size > 0 %}
+    <ol class="series-toc">
+      {% for p in posts %}
+        <li>
+          <span class="no">{{ forloop.index }}</span>
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          <time>{{ p.date | date: "%Y.%m.%d" }}</time>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="muted">첫 회차를 준비하고 있어요.</p>
+  {% endif %}
+</article>

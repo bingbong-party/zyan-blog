@@ -1,18 +1,29 @@
 ---
 layout: default
 ---
-<p class="intro">{{ site.description }}</p>
-{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for year in by_year %}
-  <h2 class="year">{{ year.name }}</h2>
-  <ul class="post-list">
-    {% for p in year.items %}
-      <li>
-        <time>{{ p.date | date: "%m.%d" }}</time>
-        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-        {% if p.categories.size > 0 %}<span class="cat">{{ p.categories | join: ", " }}</span>{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-{% endfor %}
-{% if site.posts.size == 0 %}<p>아직 글이 없습니다.</p>{% endif %}
+{% assign pr = site.profile %}
+<section class="profile">
+  {% if pr.avatar and pr.avatar != "" %}<img class="avatar" src="{{ pr.avatar }}" alt="{{ pr.name }}">{% endif %}
+  <div>
+    <h1>{{ pr.name }}</h1>
+    {% if pr.bio %}<p class="bio">{{ pr.bio | strip | newline_to_br }}</p>{% endif %}
+    <p class="links">
+      {% for l in pr.links %}{% if l.url and l.url != "" %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
+    </p>
+  </div>
+</section>
+
+<h2 class="section-title">시리즈</h2>
+{% include series-cards.html %}
+
+<h2 class="section-title">최근 글 <a class="more" href="{{ '/posts/' | relative_url }}">전체 보기 →</a></h2>
+<ul class="post-list">
+  {% for p in site.posts limit: 5 %}
+    <li>
+      <time>{{ p.date | date: "%Y.%m.%d" }}</time>
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {% if p.categories.size > 0 %}<span class="cat">{{ p.categories | join: ", " }}</span>{% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% if site.posts.size == 0 %}<p class="muted">아직 글이 없습니다.</p>{% endif %}

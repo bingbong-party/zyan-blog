@@ -8,7 +8,7 @@
   :root { --bg: #17181a; --fg: #e4e4e2; --muted: #9a9a96; --line: #2c2d30; --accent: #6cc58e; --code-bg: #222327; }
 }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 720px; padding: 0 20px; background: var(--bg); color: var(--fg);
+body { margin: 0 auto; max-width: 1040px; padding: 0 32px; background: var(--bg); color: var(--fg);
   font: 17px/1.75 var(--font); word-break: keep-all; overflow-wrap: break-word; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -53,4 +53,53 @@ pre code { background: none; padding: 0; }
   .highlight .s, .highlight .s1, .highlight .s2 { color: #8fd6a6; }
   .highlight .m, .highlight .mi, .highlight .mf { color: #e3a96b; }
   .highlight .nf, .highlight .nc { color: #8ab4f0; }
+}
+
+/* 공통 */
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.section-title { display: flex; align-items: baseline; gap: 10px; font-size: 1.2rem; margin: 48px 0 16px; }
+.section-title small { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.section-title .more { margin-left: auto; font-size: .9rem; font-weight: 400; }
+.badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font-size: .75rem; font-weight: 600; line-height: 1.6; }
+.eyebrow { color: var(--muted); font-size: .85rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+
+/* 첫 화면 소개 */
+.profile { display: flex; gap: 24px; align-items: center; padding: 8px 0 8px; }
+.profile .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+.profile h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.profile .bio { margin: 0 0 8px; color: var(--muted); }
+.profile .links { margin: 0; display: flex; flex-wrap: wrap; gap: 14px; font-size: .95rem; }
+
+/* 시리즈 카드 */
+.series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.series-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 12px; color: var(--fg); transition: border-color .15s, transform .15s; }
+.series-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+.series-card .badge { align-self: flex-start; }
+.series-card h3 { margin: 4px 0 0; font-size: 1.1rem; }
+.series-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.series-card .small { margin-top: auto; padding-top: 6px; }
+
+/* 시리즈 페이지 회차 목록 */
+.series-page h1 { margin: 0 0 8px; font-size: 1.9rem; }
+.series-toc { list-style: none; padding: 0; margin: 0; }
+.series-toc li { display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.series-toc .no { width: 28px; color: var(--accent); font-family: var(--mono); font-weight: 600; flex-shrink: 0; }
+.series-toc time { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: .85rem; flex-shrink: 0; }
+
+/* 글 안의 시리즈 목차 박스 */
+.series-box { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+.series-box summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.series-box summary .eyebrow { margin: 0; }
+.series-box summary a { font-weight: 600; }
+.series-box ol { margin: 10px 0 0; padding-left: 22px; font-size: .95rem; }
+.series-box li.current a { color: var(--fg); font-weight: 700; }
+
+@media (max-width: 640px) {
+  body { padding: 0 16px; }
+  .profile { flex-direction: column; align-items: flex-start; }
+  .post-list .cat { display: none; }
 }
