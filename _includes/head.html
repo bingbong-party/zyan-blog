@@ -4,5 +4,5 @@
   {% if page.hide == true %}<meta name="robots" content="noindex">{% endif %}
   {% seo %}
   {% feed_meta %}
-  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>

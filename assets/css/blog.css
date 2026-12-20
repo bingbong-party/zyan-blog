@@ -1,13 +1,13 @@
 :root {
   /* 색: 모노톤 + 시리즈 블루. 카테고리는 무채색 */
   --bg: #fafafa; --fg: #1a1a1a; --muted: #707070; --line: #e5e5e5;
-  --accent: #3a3a3a; --code-bg: #f2f2f2;
+  --accent: #3a3a3a; --code-bg: #f2f2f2; --text: #3a3a3a;
   --series: #2f5fd0; --series-bg: rgba(47, 95, 208, .10); --cat-bg: rgba(0, 0, 0, .06); --quote: #bdbdbd;
   --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: ui-monospace, "D2Coding", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #121212; --fg: #ededed; --muted: #888888; --line: #262626; --accent: #cfcfcf; --code-bg: #1c1c1c;
+  :root { --bg: #121212; --fg: #ededed; --muted: #888888; --line: #262626; --accent: #cfcfcf; --code-bg: #1c1c1c; --text: #c4c4c4;
     --series: #7aa2ff; --series-bg: rgba(122, 162, 255, .14); --cat-bg: rgba(255, 255, 255, .08); --quote: #9a9a9a; }
 }
 * { box-sizing: border-box; }
@@ -40,7 +40,8 @@ main { grid-area: main; min-width: 0; }
 
 .post h1 { font-size: 1.9rem; line-height: 1.35; margin: 0 0 8px; }
 .meta { color: var(--muted); font-size: .9rem; margin: 0; }
-.content { margin-top: 32px; }
+.content { margin-top: 32px; color: var(--text); }
+.content h1, .content h2, .content h3, .content h4, .content strong { color: var(--fg); }
 .content h2 { margin-top: 2.2em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .content h3 { margin-top: 1.8em; }
 .content img { max-width: 100%; }
@@ -176,7 +177,8 @@ pre code { background: none; padding: 0; }
 .series-box ol li::marker { color: var(--muted); }
 .series-box ol a { color: var(--fg); opacity: .8; }
 .series-box ol a:hover { opacity: 1; }
-.series-box li.current a { color: var(--series); opacity: 1; font-weight: 700; }
+.series-box li.current, .series-box li.current a { color: var(--fg); opacity: 1; font-weight: 700; }
+.series-box li.current::marker { color: var(--fg); }
 
 /* 시리즈 페이지 회차 링크 */
 .series-toc a { color: var(--fg); }
