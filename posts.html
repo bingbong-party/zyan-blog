@@ -7,7 +7,6 @@ permalink: /posts/
 
 <div class="filters" aria-label="글 필터">
   <div class="filter-row">
-    <span class="filter-label">카테고리</span>
     <div class="chips">
       {% assign cats = site.categories | sort %}
       {% for c in cats %}
@@ -16,7 +15,6 @@ permalink: /posts/
     </div>
   </div>
   <div class="filter-row">
-    <span class="filter-label">시리즈</span>
     <div class="chips">
       {% assign all_series = site.series | sort: "order" %}
       {% for s in all_series %}

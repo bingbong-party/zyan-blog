@@ -70,7 +70,7 @@ bundle exec jekyll serve --livereload --drafts
 
 ## 시리즈
 
-- 시리즈 하나 = `_series/영문-이름.md` 파일 하나 (`title`, `description`, `status: 진행 중|완료|예정`, `order`)
+- 시리즈 하나 = `_series/영문-이름.md` 파일 하나 (`title`, `description`, `status: 진행 중|완료`, `order`)
 - 글을 시리즈에 넣으려면 글 머리말에 `series: 영문-이름` 한 줄 추가
 - 회차 순서는 글 날짜순. 시리즈 글 안에는 목차 박스가 자동으로 붙고, 이전/다음 글도 같은 시리즈 안에서 이어짐
 
