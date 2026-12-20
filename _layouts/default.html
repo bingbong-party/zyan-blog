@@ -15,5 +15,6 @@
     </footer>
   </div>
   {% include trunc-tip.html %}
+  {% if jekyll.environment == "development" %}{% include dev-avatar.html %}{% endif %}
 </body>
 </html>
