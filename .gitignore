@@ -4,3 +4,6 @@ _site/
 Gemfile.lock
 .DS_Store
 .claude/
+
+# Obsidian
+.obsidian/
