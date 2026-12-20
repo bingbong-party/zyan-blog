@@ -5,18 +5,17 @@ github_username: "bingbong-party"     # GitHub 아이디 (하단 링크용)
 
 # 첫 화면 소개
 profile:
-  name: zyan                                   # 닉네임 또는 이름
-  avatar: https://github.com/bingbong-party.png   # 프로필 사진 주소 (비우면 안 보임)
+  name: 쟌                                     # 닉네임 또는 이름
+  avatar: /assets/img/profile.jpg              # 프로필 사진 (블로그 폴더 안 경로 또는 https:// 주소, 비우면 안 보임)
   bio: |
-    소개글을 여기에 적어 주세요.
-    여러 줄로 써도 됩니다.
-  links:                                       # url이 비어 있으면 안 보임
+    반갑습니다 쟌입니다.
+  links:                                       # 위에서부터 순서대로, url이 비어 있으면 안 보임
+    - label: ww9720@gmail.com
+      url: mailto:ww9720@gmail.com
     - label: GitHub
       url: https://github.com/bingbong-party
     - label: 포트폴리오
-      url: ""
-    - label: Email
-      url: ""                                  # 예: mailto:me@example.com
+      url: https://drive.google.com/file/d/1SCwqgtifxkyhXRmvSbbThO0cycyOYnr9/view?usp=sharing
 
 # GitHub Pages 주소
 #  - 저장소 이름이 <아이디>.github.io 이면 baseurl: ""

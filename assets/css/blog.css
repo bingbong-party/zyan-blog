@@ -88,7 +88,7 @@ pre code { background: none; padding: 0; }
 .profile-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
 .profile-card .name { margin: 12px 0 6px; font-size: 1.35rem; }
 .profile-card .bio { margin: 0 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
-.profile-card .links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; font-size: .9rem; }
+.profile-card .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .88rem; }
 
 /* 글 한 줄: (뱃지) 제목 ……… 날짜 */
 .post-rows { list-style: none; padding: 0; margin: 0; }
