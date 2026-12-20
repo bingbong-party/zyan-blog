@@ -8,16 +8,16 @@ permalink: /posts/
 <div class="filters" aria-label="글 필터">
   <div class="filter-row">
     <div class="chips">
-      {% assign cats = site.categories | sort %}
-      {% for c in cats %}
-        <button type="button" class="chip" aria-pressed="false" data-filter="cat:{{ c[0] }}">{{ c[0] }} <small>{{ c[1].size }}</small></button>
+      {% include taxonomy.html %}
+      {% for name in ordered_cats %}
+        {% assign n = site.categories[name] | size %}
+        <button type="button" class="chip" aria-pressed="false" data-filter="cat:{{ name }}">{{ name }} <small>{{ n }}</small></button>
       {% endfor %}
     </div>
   </div>
   <div class="filter-row">
     <div class="chips">
-      {% assign all_series = site.series | sort: "order" %}
-      {% for s in all_series %}
+      {% for s in ordered_series %}
         {% assign n = site.posts | where: "series", s.slug %}
         <button type="button" class="chip chip-series" aria-pressed="false" data-filter="series:{{ s.slug }}">{{ s.title }} <small>{{ n.size }}</small></button>
       {% endfor %}

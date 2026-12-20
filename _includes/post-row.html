@@ -3,7 +3,7 @@
 {% assign f = "" %}
 {% assign label = "" %}{% assign label_f = "" %}{% assign kind = "cat" %}
 {% if p.series %}
-  {% assign s = site.series | where: "slug", p.series | first %}
+  {% assign s = site.series_infos | where: "slug", p.series | first %}
   {% assign label = s.title | default: p.series %}{% assign label_f = "series:" | append: p.series %}
   {% assign f = label_f %}{% assign kind = "series" %}
 {% endif %}

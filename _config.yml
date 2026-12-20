@@ -28,16 +28,16 @@ lang: ko
 timezone: Asia/Seoul
 permalink: /posts/:year/:month/:day/:title/
 
-# 시리즈: _series/ 폴더에 시리즈 하나당 md 하나
+# 시리즈 정보: _series_infos/ 폴더에 시리즈 하나당 md 하나 (개요만, 본문 없음)
 collections:
-  series:
+  series_infos:
     output: true
     permalink: /series/:name/
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
-  - scope: { path: "", type: series }
+  - scope: { path: "", type: series_infos }
     values: { layout: series }
 
 markdown: kramdown

@@ -2,7 +2,7 @@
 layout: default
 ---
 <h2 class="section-title first">시리즈
-  {% if site.series.size > 3 %}<a class="more" href="{{ '/series/' | relative_url }}">전체 보기 →</a>{% endif %}
+  {% if site.series_infos.size > 3 %}<a class="more" href="{{ '/series/' | relative_url }}">전체 보기 →</a>{% endif %}
 </h2>
 {% include series-cards.html limit=3 %}
 

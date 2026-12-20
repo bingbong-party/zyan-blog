@@ -1,19 +1,18 @@
 ---
 layout: default
 ---
-{% assign posts = site.posts | where: "series", page.slug | sort: "date" %}
+{% assign posts = site.posts | where: "series", page.slug | sort: "order", "last" %}
 <article class="series-page">
   <p class="eyebrow">시리즈 {% include status-badge.html status=page.status %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-  <div class="content">{{ content }}</div>
 
   <h2 class="section-title">회차 <small>{{ posts.size }}편</small></h2>
   {% if posts.size > 0 %}
     <ol class="series-toc">
       {% for p in posts %}
         <li>
-          <span class="no">{{ forloop.index }}</span>
+          <span class="no">{{ p.order | default: forloop.index }}</span>
           <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
           <time>{{ p.date | date: "%Y.%m.%d" }}</time>
         </li>

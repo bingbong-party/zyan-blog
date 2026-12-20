@@ -68,11 +68,17 @@ bundle exec jekyll serve --livereload --drafts
 
 → http://127.0.0.1:4000/zyan-blog/ (파일 저장하면 자동 새로고침, `_drafts/` 글도 보임)
 
+## 전체 분류 목록
+
+`_data/categories.yml`에 모든 분류를 `name`(이름)과 `type`(category = 일반 카테고리 / series = 시리즈)으로 적음.
+여기 적은 순서대로 전체 글 필터 뱃지와 시리즈 카드가 나오고, 여기 없는 분류를 글에 쓰면 맨 뒤에 자동으로 붙음.
+
 ## 시리즈
 
-- 시리즈 하나 = `_series/영문-이름.md` 파일 하나 (`title`, `description`, `status: 진행 중|완료`, `order`)
-- 글을 시리즈에 넣으려면 글 머리말에 `series: 영문-이름` 한 줄 추가
-- 회차 순서는 글 날짜순. 시리즈 글 안에는 목차 박스가 자동으로 붙고, 이전/다음 글도 같은 시리즈 안에서 이어짐
+- 시리즈 정보 = `_series_infos/영문-이름.md` 파일 하나. 머리말(개요)만 쓰고 본문은 없음
+  (`title`, `description`, `status: 진행 중|완료`). 시리즈끼리의 순서는 `_data/categories.yml`에서 정함
+- 실제 글은 `_posts/`에 쓰고 머리말에 `series: 영문-이름`과 `order: 1`(회차 번호) 추가
+- 회차 순서는 글의 `order` 순. 시리즈 글 안에는 목차 박스가 자동으로 붙고, 이전/다음 글도 같은 시리즈 안에서 이어짐
 
 ## 카테고리와 전체 글 필터
 

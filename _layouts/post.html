@@ -1,11 +1,11 @@
 ---
 layout: default
 ---
-{% comment %} 시리즈 글이면 이전/다음을 같은 시리즈 안에서 찾음 {% endcomment %}
+{% comment %} 시리즈 글이면 이전/다음을 같은 시리즈 안에서 order 순서로 찾음 {% endcomment %}
 {% assign prev = page.previous %}{% assign next = page.next %}
 {% if page.series %}
   {% assign prev = nil %}{% assign next = nil %}
-  {% assign sp = site.posts | where: "series", page.series | sort: "date" %}
+  {% assign sp = site.posts | where: "series", page.series | sort: "order", "last" %}
   {% for p in sp %}
     {% if p.url == page.url %}
       {% assign i_prev = forloop.index0 | minus: 1 %}
