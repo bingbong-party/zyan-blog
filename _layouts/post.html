@@ -31,8 +31,8 @@ layout: default
   </div>
   {% if prev or next %}
   <nav class="pager">
-    {% if prev %}<a href="{{ prev.url | relative_url }}">← <span class="pager-label">이전 글:</span> {{ prev.title }}</a>{% else %}<span></span>{% endif %}
-    {% if next %}<a href="{{ next.url | relative_url }}"><span class="pager-label">다음 글:</span> {{ next.title }} →</a>{% endif %}
+    {% if prev %}<a class="pager-card prev" href="{{ prev.url | relative_url }}"><span class="pager-label">← 이전 글</span><span class="pager-title">{{ prev.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="pager-card next" href="{{ next.url | relative_url }}"><span class="pager-label">다음 글 →</span><span class="pager-title">{{ next.title }}</span></a>{% else %}<span></span>{% endif %}
   </nav>
   {% endif %}
 </article>
