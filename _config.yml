@@ -28,7 +28,7 @@ lang: ko
 timezone: Asia/Seoul
 permalink: /posts/:year/:month/:day/:title/
 
-# 시리즈(연재): _series/ 폴더에 시리즈 하나당 md 하나
+# 시리즈: _series/ 폴더에 시리즈 하나당 md 하나
 collections:
   series:
     output: true
