@@ -1,13 +1,14 @@
 :root {
-  --bg: #fdfdfc; --fg: #222; --muted: #777; --line: #e6e6e3;
-  --accent: #2f7d4f; --code-bg: #f4f4f1;
-  --series: #6a4fc4; --series-bg: rgba(106, 79, 196, .10); --cat-bg: rgba(47, 125, 79, .10); --quote: #cfcfca;
+  /* 색: 모노톤 + 시리즈 블루. 카테고리는 무채색 */
+  --bg: #fafafa; --fg: #1a1a1a; --muted: #707070; --line: #e5e5e5;
+  --accent: #3a3a3a; --code-bg: #f2f2f2;
+  --series: #2f5fd0; --series-bg: rgba(47, 95, 208, .10); --cat-bg: rgba(0, 0, 0, .06); --quote: #bdbdbd;
   --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: ui-monospace, "D2Coding", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #17181a; --fg: #e4e4e2; --muted: #9a9a96; --line: #2c2d30; --accent: #6cc58e; --code-bg: #222327;
-    --series: #b19cff; --series-bg: rgba(177, 156, 255, .14); --cat-bg: rgba(108, 197, 142, .13); --quote: #a9a9a5; }
+  :root { --bg: #121212; --fg: #ededed; --muted: #888888; --line: #262626; --accent: #cfcfcf; --code-bg: #1c1c1c;
+    --series: #7aa2ff; --series-bg: rgba(122, 162, 255, .14); --cat-bg: rgba(255, 255, 255, .08); --quote: #9a9a9a; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg);
@@ -87,7 +88,7 @@ pre code { background: none; padding: 0; }
 
 /* 왼쪽 프로필 카드 */
 .profile-card { position: sticky; top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; text-align: left; }
-.profile-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.profile-card .avatar { display: block; width: 120px; height: 120px; object-fit: cover; }
 .profile-card .name { margin: 12px 0 6px; font-size: 1.35rem; }
 .profile-card .bio { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.65; }
 .profile-card .email { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
