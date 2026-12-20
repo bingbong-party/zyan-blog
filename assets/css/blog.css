@@ -114,17 +114,28 @@ pre code { background: none; padding: 0; }
 .page-title { margin: 0 0 16px; font-size: 1.6rem; }
 .section-title.first { margin-top: 0; }
 
-/* 필터 뱃지 */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-.chip { font: inherit; font-size: .88rem; padding: 4px 12px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line); background: transparent; color: var(--fg); }
+/* 필터: 카테고리 줄 / 시리즈 줄, 여러 개 선택 가능
+   선택 안 됨 = 테두리만, 선택됨 = 색 채움 (카테고리 초록, 시리즈 보라) */
+.filters { margin: 0 0 20px; }
+.filter-row { display: flex; gap: 14px; align-items: baseline; padding: 6px 0; }
+.filter-label { flex-shrink: 0; width: 4.5em; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .85rem; padding: 3px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); transition: background .12s, border-color .12s; }
 .chip small { color: var(--muted); margin-left: 2px; }
 .chip:hover { border-color: var(--accent); }
 .chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip.is-active::before { content: "✓ "; }
 .chip.is-active small { color: inherit; opacity: .8; }
-.chip-series { color: var(--series); border-color: var(--series-bg); background: var(--series-bg); }
+.chip-series { color: var(--fg); }
 .chip-series:hover { border-color: var(--series); }
 .chip-series.is-active { background: var(--series); border-color: var(--series); color: var(--bg); }
+.filter-status { display: flex; gap: 12px; align-items: baseline; margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+.reset { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.reset:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .filter-row { flex-direction: column; gap: 6px; }
+}
 
 /* 시리즈 카드 */
 .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }

@@ -5,54 +5,82 @@ permalink: /posts/
 ---
 <h1 class="page-title">전체 글</h1>
 
-<div class="filters" role="toolbar" aria-label="글 필터">
-  <button type="button" class="chip is-active" data-filter="">전체 <small>{{ site.posts.size }}</small></button>
-  {% assign cats = site.categories | sort %}
-  {% for c in cats %}
-    <button type="button" class="chip" data-filter="cat:{{ c[0] }}">{{ c[0] }} <small>{{ c[1].size }}</small></button>
-  {% endfor %}
-  {% assign all_series = site.series | sort: "order" %}
-  {% for s in all_series %}
-    {% assign n = site.posts | where: "series", s.slug %}
-    <button type="button" class="chip chip-series" data-filter="series:{{ s.slug }}">{{ s.title }} <small>{{ n.size }}</small></button>
-  {% endfor %}
+<div class="filters" aria-label="글 필터">
+  <div class="filter-row">
+    <span class="filter-label">카테고리</span>
+    <div class="chips">
+      {% assign cats = site.categories | sort %}
+      {% for c in cats %}
+        <button type="button" class="chip" aria-pressed="false" data-filter="cat:{{ c[0] }}">{{ c[0] }} <small>{{ c[1].size }}</small></button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">시리즈</span>
+    <div class="chips">
+      {% assign all_series = site.series | sort: "order" %}
+      {% for s in all_series %}
+        {% assign n = site.posts | where: "series", s.slug %}
+        <button type="button" class="chip chip-series" aria-pressed="false" data-filter="series:{{ s.slug }}">{{ s.title }} <small>{{ n.size }}</small></button>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="filter-status">
+    <span id="filter-count"></span>
+    <button type="button" class="reset" id="filter-reset" hidden>선택 해제</button>
+  </p>
 </div>
 
 <ul class="post-rows" id="post-rows">
   {% for p in site.posts %}{% include post-row.html p=p %}{% endfor %}
 </ul>
-<p class="muted" id="empty" hidden>이 분류에는 아직 글이 없어요.</p>
+<p class="muted" id="empty" hidden>선택한 분류에는 아직 글이 없어요.</p>
 
 <script>
+/* 여러 개 동시 선택: 선택한 분류 중 하나라도 해당하면 보여줌. 아무것도 안 고르면 전체. 최신순 유지 */
 (function () {
-  var chips = document.querySelectorAll('.filters .chip');
-  var rows = document.querySelectorAll('#post-rows .post-row');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#post-rows .post-row'));
   var empty = document.getElementById('empty');
+  var count = document.getElementById('filter-count');
+  var reset = document.getElementById('filter-reset');
+  var known = chips.map(function (c) { return c.dataset.filter; });
+  var selected = [];
 
-  function apply(f, push) {
-    var found = false, matched = false;
+  function render() {
     chips.forEach(function (c) {
-      var on = c.dataset.filter === f;
+      var on = selected.indexOf(c.dataset.filter) !== -1;
       c.classList.toggle('is-active', on);
-      if (on) found = true;
+      c.setAttribute('aria-pressed', on);
     });
-    if (!found) { f = ''; chips[0].classList.add('is-active'); }
+    var shown = 0;
     rows.forEach(function (r) {
-      var show = !f || r.dataset.filters.indexOf('|' + f + '|') !== -1;
+      var show = selected.length === 0 || selected.some(function (f) {
+        return r.dataset.filters.indexOf('|' + f + '|') !== -1;
+      });
       r.hidden = !show;
-      if (show) matched = true;
+      if (show) shown++;
     });
-    empty.hidden = matched || rows.length === 0;
-    if (push) {
-      var url = new URL(location.href);
-      if (f) url.searchParams.set('f', f); else url.searchParams.delete('f');
-      history.replaceState(null, '', url);
-    }
+    empty.hidden = shown > 0 || rows.length === 0;
+    count.textContent = (selected.length ? selected.length + '개 선택 · ' : '전체 · ') + shown + '개 글';
+    reset.hidden = selected.length === 0;
+
+    var url = new URL(location.href);
+    if (selected.length) url.searchParams.set('f', selected.join(',')); else url.searchParams.delete('f');
+    history.replaceState(null, '', url);
   }
 
   chips.forEach(function (c) {
-    c.addEventListener('click', function () { apply(c.dataset.filter, true); });
+    c.addEventListener('click', function () {
+      var f = c.dataset.filter, i = selected.indexOf(f);
+      if (i === -1) selected.push(f); else selected.splice(i, 1);
+      render();
+    });
   });
-  apply(new URLSearchParams(location.search).get('f') || '', false);
+  reset.addEventListener('click', function () { selected = []; render(); });
+
+  var q = new URLSearchParams(location.search).get('f');
+  if (q) selected = q.split(',').filter(function (f) { return known.indexOf(f) !== -1; });
+  render();
 })();
 </script>
