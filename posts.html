@@ -1,20 +1,58 @@
 ---
 layout: default
-title: 글 목록
+title: 전체 글
 permalink: /posts/
 ---
-<h1>글 목록</h1>
-{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for year in by_year %}
-  <h2 class="year">{{ year.name }}</h2>
-  <ul class="post-list">
-    {% for p in year.items %}
-      <li>
-        <time>{{ p.date | date: "%m.%d" }}</time>
-        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-        {% if p.categories.size > 0 %}<span class="cat">{{ p.categories | join: ", " }}</span>{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-{% endfor %}
-{% if site.posts.size == 0 %}<p class="muted">아직 글이 없습니다.</p>{% endif %}
+<h1 class="page-title">전체 글</h1>
+
+<div class="filters" role="toolbar" aria-label="글 필터">
+  <button type="button" class="chip is-active" data-filter="">전체 <small>{{ site.posts.size }}</small></button>
+  {% assign cats = site.categories | sort %}
+  {% for c in cats %}
+    <button type="button" class="chip" data-filter="cat:{{ c[0] }}">{{ c[0] }} <small>{{ c[1].size }}</small></button>
+  {% endfor %}
+  {% assign all_series = site.series | sort: "order" %}
+  {% for s in all_series %}
+    {% assign n = site.posts | where: "series", s.slug %}
+    <button type="button" class="chip chip-series" data-filter="series:{{ s.slug }}">{{ s.title }} <small>{{ n.size }}</small></button>
+  {% endfor %}
+</div>
+
+<ul class="post-rows" id="post-rows">
+  {% for p in site.posts %}{% include post-row.html p=p %}{% endfor %}
+</ul>
+<p class="muted" id="empty" hidden>이 분류에는 아직 글이 없어요.</p>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.filters .chip');
+  var rows = document.querySelectorAll('#post-rows .post-row');
+  var empty = document.getElementById('empty');
+
+  function apply(f, push) {
+    var found = false, matched = false;
+    chips.forEach(function (c) {
+      var on = c.dataset.filter === f;
+      c.classList.toggle('is-active', on);
+      if (on) found = true;
+    });
+    if (!found) { f = ''; chips[0].classList.add('is-active'); }
+    rows.forEach(function (r) {
+      var show = !f || r.dataset.filters.indexOf('|' + f + '|') !== -1;
+      r.hidden = !show;
+      if (show) matched = true;
+    });
+    empty.hidden = matched || rows.length === 0;
+    if (push) {
+      var url = new URL(location.href);
+      if (f) url.searchParams.set('f', f); else url.searchParams.delete('f');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { apply(c.dataset.filter, true); });
+  });
+  apply(new URLSearchParams(location.search).get('f') || '', false);
+})();
+</script>

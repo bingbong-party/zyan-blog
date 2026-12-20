@@ -1,0 +1,21 @@
+{% comment %} 글 한 줄: [시리즈명 또는 카테고리] 제목 ……… 날짜.  include.p 로 글을 받음 {% endcomment %}
+{% assign p = include.p %}
+{% assign f = "" %}
+{% assign label = "" %}{% assign label_f = "" %}
+{% if p.series %}
+  {% assign s = site.series | where: "slug", p.series | first %}
+  {% assign label = s.title | default: p.series %}{% assign label_f = "series:" | append: p.series %}
+  {% assign f = label_f %}
+{% endif %}
+{% for c in p.categories %}
+  {% assign cf = "cat:" | append: c %}
+  {% assign f = f | append: "|" | append: cf %}
+  {% if label == "" %}{% assign label = c %}{% assign label_f = cf %}{% endif %}
+{% endfor %}
+<li class="post-row" data-filters="|{{ f }}|">
+  <span class="title">
+    {% if label != "" %}<a class="label" href="{{ '/posts/' | relative_url }}?f={{ label_f | uri_escape }}">[{{ label }}]</a>{% endif %}
+    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+  </span>
+  <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y.%m.%d" }}</time>
+</li>

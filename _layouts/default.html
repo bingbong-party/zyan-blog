@@ -2,22 +2,24 @@
 <html lang="{{ site.lang | default: 'ko' }}">
 {% include head.html %}
 <body>
-  <header class="site-header">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/series/' | relative_url }}">시리즈</a>
-      <a href="{{ '/posts/' | relative_url }}">글 목록</a>
-      <a href="{{ '/categories/' | relative_url }}">카테고리</a>
-    </nav>
-  </header>
-  <main>
-    {{ content }}
-  </main>
-  <footer class="site-footer">
-    {% if site.github_username != "" %}
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a> ·
-    {% endif %}
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-  </footer>
+  <div class="layout{% if page.url == '/' %} is-home{% endif %}">
+    <header class="site-header">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav>
+        <a href="{{ '/series/' | relative_url }}">시리즈</a>
+        <a href="{{ '/posts/' | relative_url }}">전체 글</a>
+      </nav>
+    </header>
+    <div class="side">{% include profile.html %}</div>
+    <main>
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      {% if site.github_username != "" %}
+        <a href="https://github.com/{{ site.github_username }}">GitHub</a> ·
+      {% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </footer>
+  </div>
 </body>
 </html>

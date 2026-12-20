@@ -8,11 +8,19 @@
   :root { --bg: #17181a; --fg: #e4e4e2; --muted: #9a9a96; --line: #2c2d30; --accent: #6cc58e; --code-bg: #222327; }
 }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 1040px; padding: 0 32px; background: var(--bg); color: var(--fg);
+body { margin: 0; background: var(--bg); color: var(--fg);
   font: 17px/1.75 var(--font); word-break: keep-all; overflow-wrap: break-word; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* 전체 틀: [프로필 | 헤더/본문/푸터], 화면 가운데 정렬 */
+.layout { max-width: 1380px; margin: 0 auto; padding: 0 32px; display: grid; column-gap: 28px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-areas: ". header" "side main" ". footer"; }
+.site-header { grid-area: header; }
+.side { grid-area: side; }
+main { grid-area: main; min-width: 0; }
+.site-footer { grid-area: footer; }
 .site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
   padding: 32px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .site-title { font-size: 1.3rem; font-weight: 700; color: var(--fg); }
@@ -66,12 +74,33 @@ pre code { background: none; padding: 0; }
 .eyebrow { color: var(--muted); font-size: .85rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; }
 .lead { color: var(--muted); font-size: 1.05rem; }
 
-/* 첫 화면 소개 */
-.profile { display: flex; gap: 24px; align-items: center; padding: 8px 0 8px; }
-.profile .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
-.profile h1 { margin: 0 0 4px; font-size: 1.6rem; }
-.profile .bio { margin: 0 0 8px; color: var(--muted); }
-.profile .links { margin: 0; display: flex; flex-wrap: wrap; gap: 14px; font-size: .95rem; }
+/* 왼쪽 프로필 카드 */
+.profile-card { position: sticky; top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.profile-card .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.profile-card .name { margin: 12px 0 6px; font-size: 1.35rem; }
+.profile-card .bio { margin: 0 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.profile-card .links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; font-size: .9rem; }
+
+/* 글 한 줄: [분류] 제목 ……… 날짜 */
+.post-rows { list-style: none; padding: 0; margin: 0; }
+.post-row { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.post-row[hidden] { display: none; }
+.post-row .title { flex: 1; min-width: 0; }
+.post-row .title a:not(.label) { color: var(--fg); }
+.post-row .label { margin-right: 8px; }
+.post-row time { color: var(--muted); font-size: .95rem; flex-shrink: 0; }
+.page-title { margin: 0 0 16px; font-size: 1.6rem; }
+.section-title.first { margin-top: 0; }
+
+/* 필터 뱃지 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.chip { font: inherit; font-size: .88rem; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg); }
+.chip small { color: var(--muted); margin-left: 2px; }
+.chip:hover { border-color: var(--accent); }
+.chip-series { border-style: dashed; }
+.chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip.is-active small { color: inherit; opacity: .8; }
 
 /* 시리즈 카드 */
 .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
@@ -98,8 +127,9 @@ pre code { background: none; padding: 0; }
 .series-box ol { margin: 10px 0 0; padding-left: 22px; font-size: .95rem; }
 .series-box li.current a { color: var(--fg); font-weight: 700; }
 
-@media (max-width: 640px) {
-  body { padding: 0 16px; }
-  .profile { flex-direction: column; align-items: flex-start; }
-  .post-list .cat { display: none; }
+@media (max-width: 900px) {
+  .layout { padding: 0 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "side" "main" "footer"; }
+  .side { display: none; }
+  .is-home .side { display: block; margin-bottom: 32px; }
+  .profile-card { position: static; }
 }

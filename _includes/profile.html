@@ -1,0 +1,9 @@
+{% assign pr = site.profile %}
+<aside class="profile-card">
+  {% if pr.avatar and pr.avatar != "" %}<img class="avatar" src="{{ pr.avatar }}" alt="{{ pr.name }}">{% endif %}
+  <h2 class="name">{{ pr.name }}</h2>
+  {% if pr.bio %}<p class="bio">{{ pr.bio | strip | newline_to_br }}</p>{% endif %}
+  <p class="links">
+    {% for l in pr.links %}{% if l.url and l.url != "" %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
+  </p>
+</aside>
