@@ -19,7 +19,7 @@
   <script>
     (function () {
       var root = document.documentElement, btn = document.getElementById('theme-toggle');
-      function label() { btn.textContent = root.dataset.theme === 'light' ? '☾ 다크 모드' : '☀ 라이트 모드'; }
+      function label() { var light = root.dataset.theme === 'light'; btn.textContent = light ? '☾' : '☀'; btn.title = light ? '다크 모드로' : '라이트 모드로'; }
       btn.addEventListener('click', function () {
         if (root.dataset.theme === 'light') { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
         else { root.dataset.theme = 'light'; try { localStorage.setItem('theme', 'light'); } catch (e) {} }
