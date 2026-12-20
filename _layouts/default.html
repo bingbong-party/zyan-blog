@@ -5,6 +5,7 @@
   <div class="layout{% if page.url == '/' %} is-home{% endif %}{% if page.layout == 'post' %} is-post{% endif %}">
     <header class="site-header">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="화면 모드 바꾸기"></button>
     </header>
     <div class="side">{% if page.layout == 'post' %}{% include toc.html %}{% else %}{% include profile.html %}{% endif %}</div>
     <main>
@@ -15,5 +16,17 @@
     </footer>
   </div>
   {% include trunc-tip.html %}
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle');
+      function label() { btn.textContent = root.dataset.theme === 'light' ? '☾ 다크 모드' : '☀ 라이트 모드'; }
+      btn.addEventListener('click', function () {
+        if (root.dataset.theme === 'light') { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+        else { root.dataset.theme = 'light'; try { localStorage.setItem('theme', 'light'); } catch (e) {} }
+        label();
+      });
+      label();
+    })();
+  </script>
 </body>
 </html>
