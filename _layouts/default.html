@@ -15,5 +15,7 @@
     </footer>
   </div>
   {% include trunc-tip.html %}
+  {% comment %} 로컬 미리보기(jekyll serve)에서만: 색 조합 비교 패널. GitHub Pages에서는 안 나옴 {% endcomment %}
+  {% if jekyll.environment == "development" %}{% include dev-palette.html %}{% endif %}
 </body>
 </html>

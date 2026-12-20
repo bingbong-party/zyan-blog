@@ -9,8 +9,8 @@ profile:
   avatar: /assets/img/profile.jpg              # 프로필 사진 (블로그 폴더 안 경로 또는 https:// 주소, 비우면 안 보임)
   bio: |
     반갑습니다 쟌입니다.
-  links:                                       # 위에서부터 순서대로. url이 있으면 링크, 없으면 글자만
-    - label: ww9720@gmail.com
+  email: ww9720@gmail.com                      # 소개글 바로 아래 글자로 표시 (링크 아님, 비우면 안 보임)
+  links:                                       # 구분선 아래 링크 목록, 위에서부터 순서대로
     - label: GitHub
       url: https://github.com/bingbong-party
     - label: Portfolio
