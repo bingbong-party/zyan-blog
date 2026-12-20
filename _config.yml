@@ -6,7 +6,7 @@ github_username: "bingbong-party"     # GitHub 아이디 (하단 링크용)
 # 첫 화면 소개
 profile:
   name: 쟌                                     # 닉네임 또는 이름
-  avatar: /assets/img/profile.jpg              # 프로필 사진 (블로그 폴더 안 경로 또는 https:// 주소, 비우면 안 보임)
+  avatar: /assets/img/profile.png              # 프로필 사진 (블로그 폴더 안 경로 또는 https:// 주소, 비우면 안 보임)
   bio: |
     반갑습니다 쟌입니다.
   email: ww9720@gmail.com                      # 소개글 바로 아래 글자로 표시 (링크 아님, 비우면 안 보임)
