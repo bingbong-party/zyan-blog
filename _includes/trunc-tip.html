@@ -1,0 +1,27 @@
+<script>
+/* data-trunc 요소의 글자가 … 으로 잘렸을 때만, 호버하면 전체 글자를 말풍선으로 보여줌 */
+(function () {
+  var tip = null;
+  function show(el) {
+    if (el.scrollWidth <= el.clientWidth) return;
+    tip = document.createElement('div');
+    tip.className = 'trunc-tip';
+    tip.textContent = el.textContent.trim();
+    document.body.appendChild(tip);
+    var r = el.getBoundingClientRect();
+    var left = Math.min(r.left, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = (r.bottom + 6) + 'px';
+  }
+  function hide() { if (tip) { tip.remove(); tip = null; } }
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest && e.target.closest('[data-trunc]');
+    if (el && !tip) show(el);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var el = e.target.closest && e.target.closest('[data-trunc]');
+    if (el && !el.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
