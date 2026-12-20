@@ -14,12 +14,6 @@
     <main>
       {{ content }}
     </main>
-    <footer class="site-footer">
-      {% if site.github_username != "" %}
-        <a href="https://github.com/{{ site.github_username }}">GitHub</a> ·
-      {% endif %}
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </footer>
   </div>
   {% include trunc-tip.html %}
 </body>

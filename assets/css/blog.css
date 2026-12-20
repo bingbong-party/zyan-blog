@@ -18,16 +18,14 @@ a:hover { text-decoration: underline; }
 /* 전체 틀: [프로필 | 헤더/본문/푸터], 화면 가운데 정렬 */
 .layout { max-width: 1380px; margin: 0 auto; padding: 0 32px; display: grid; column-gap: 28px;
   grid-template-columns: 300px minmax(0, 1fr);
-  grid-template-areas: "header header" "side main" ". footer"; }
+  grid-template-areas: "header header" "side main"; padding-bottom: 64px; }
 .site-header { grid-area: header; }
 .side { grid-area: side; }
 main { grid-area: main; min-width: 0; }
-.site-footer { grid-area: footer; }
 .site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
   padding: 32px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .site-title { font-size: 1.3rem; font-weight: 700; color: var(--fg); }
 .site-header nav a { margin-left: 16px; color: var(--muted); }
-.site-footer { margin: 64px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
 .intro { color: var(--muted); }
 .year { font-size: 1.1rem; margin: 32px 0 8px; color: var(--muted); }
@@ -163,7 +161,7 @@ pre code { background: none; padding: 0; }
 .series-box li.current a { color: var(--fg); font-weight: 700; }
 
 @media (max-width: 900px) {
-  .layout { padding: 0 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "side" "main" "footer"; }
+  .layout { padding: 0 16px 48px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "side" "main"; }
   .side { display: none; }
   .is-home .side { display: block; margin-bottom: 32px; }
   .profile-card { position: static; }
