@@ -25,7 +25,7 @@ main { grid-area: main; min-width: 0; }
 .site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
   padding: 32px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .site-title { font-size: 1.3rem; font-weight: 700; color: var(--fg); }
-.site-header nav a { margin-left: 16px; color: var(--muted); }
+.site-header nav a { margin-left: 16px; color: var(--muted); font-size: .88rem; }
 
 .intro { color: var(--muted); }
 .year { font-size: 1.1rem; margin: 32px 0 8px; color: var(--muted); }
