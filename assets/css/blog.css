@@ -49,7 +49,8 @@ code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); p
 pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
 pre code { background: none; padding: 0; }
 .pager-label { color: var(--muted); }
-.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; }
+.pager a { color: var(--fg); }
 
 /* 코드 하이라이트 (rouge) */
 .highlight .c, .highlight .c1, .highlight .cm { color: #8a8a85; font-style: italic; }
