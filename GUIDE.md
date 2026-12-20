@@ -96,4 +96,4 @@ bundle exec jekyll serve --livereload --drafts
 
 ## 첫 화면 소개
 
-`_config.yml`의 `profile:`에서 이름, 사진, 소개글, 링크를 바꾸면 됨 (url이 빈 링크는 안 보임)
+`_config.yml`의 `profile:`에서 바꿈. `name` 이름, `avatar` 사진 경로, `bio` 소개글, `email` 소개글 아래 글자(링크 아님), `links` 구분선 아래 링크 목록(위에서부터 순서대로). 바꾼 뒤 로컬 서버는 재시작해야 반영됨
