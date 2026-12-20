@@ -1,6 +1,8 @@
+{% comment %} include.limit 를 주면 그 개수만 보여줌 (첫 화면은 3개) {% endcomment %}
 {% assign all_series = site.series | sort: "order" %}
+{% assign series_limit = include.limit | default: all_series.size %}
 <div class="series-grid">
-  {% for s in all_series %}
+  {% for s in all_series limit: series_limit %}
     {% assign sp = site.posts | where: "series", s.slug %}
     <a class="series-card" href="{{ s.url | relative_url }}">
       {% include status-badge.html status=s.status %}

@@ -1,8 +1,10 @@
 ---
 layout: default
 ---
-<h2 class="section-title first">시리즈</h2>
-{% include series-cards.html %}
+<h2 class="section-title first">시리즈
+  {% if site.series.size > 3 %}<a class="more" href="{{ '/series/' | relative_url }}">전체 보기 →</a>{% endif %}
+</h2>
+{% include series-cards.html limit=3 %}
 
 <h2 class="section-title">최근 글 <a class="more" href="{{ '/posts/' | relative_url }}">전체 보기 →</a></h2>
 <ul class="post-rows">
