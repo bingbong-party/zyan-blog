@@ -41,7 +41,13 @@
       mark(cur);
     }
     links.forEach(function (a, i) {
-      a.addEventListener('click', function () { picked = i; pickedAt = Date.now(); mark(i); });
+      a.addEventListener('click', function (e) {
+        /* 목차 이동은 뒤로가기 기록에 남기지 않음: 주소만 바꾸고 직접 스크롤 */
+        e.preventDefault();
+        picked = i; pickedAt = Date.now(); mark(i);
+        heads[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + heads[i].id);
+      });
     });
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
