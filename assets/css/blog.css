@@ -83,12 +83,17 @@ pre code { background: none; padding: 0; }
 
 /* 글 한 줄: [분류] 제목 ……… 날짜 */
 .post-rows { list-style: none; padding: 0; margin: 0; }
-.post-row { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+/* 열: 분류(고정 폭) | 제목(나머지) | 날짜 — 모든 줄의 제목 시작 위치가 같음 */
+.post-row { display: grid; grid-template-columns: 13em minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--line); }
 .post-row[hidden] { display: none; }
-.post-row .title { flex: 1; min-width: 0; }
-.post-row .title a:not(.label) { color: var(--fg); }
-.post-row .label { margin-right: 8px; }
-.post-row time { color: var(--muted); font-size: .95rem; flex-shrink: 0; }
+.post-row .label-col { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-row .title { color: var(--fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-row time { color: var(--muted); font-size: .95rem; }
+@media (max-width: 640px) {
+  .post-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .post-row .label-col { grid-column: 1 / -1; font-size: .85rem; }
+}
 .page-title { margin: 0 0 16px; font-size: 1.6rem; }
 .section-title.first { margin-top: 0; }
 

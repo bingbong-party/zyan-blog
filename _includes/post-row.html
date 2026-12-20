@@ -13,9 +13,7 @@
   {% if label == "" %}{% assign label = c %}{% assign label_f = cf %}{% endif %}
 {% endfor %}
 <li class="post-row" data-filters="|{{ f }}|">
-  <span class="title">
-    {% if label != "" %}<a class="label" href="{{ '/posts/' | relative_url }}?f={{ label_f | uri_escape }}">[{{ label }}]</a>{% endif %}
-    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-  </span>
+  <span class="label-col">{% if label != "" %}<a class="label" href="{{ '/posts/' | relative_url }}?f={{ label_f | uri_escape }}" title="{{ label }}">[{{ label }}]</a>{% endif %}</span>
+  <a class="title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
   <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y.%m.%d" }}</time>
 </li>
