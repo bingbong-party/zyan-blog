@@ -18,8 +18,10 @@ a:hover { text-decoration: underline; }
 /* 전체 틀: [프로필 | 헤더/본문/푸터], 화면 가운데 정렬 */
 .layout { max-width: 1380px; margin: 0 auto; padding: 0 32px; display: grid; column-gap: 28px;
   grid-template-columns: 300px minmax(0, 1fr);
-  grid-template-areas: "header header" "side main"; padding-bottom: 64px; }
+  grid-template-areas: "header header" "side main" "footer footer"; }
 .site-header { grid-area: header; }
+.site-footer { grid-area: footer; margin: 72px 0 0; padding: 20px 0 36px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .8rem; text-align: center; }
 .side { grid-area: side; }
 main { grid-area: main; min-width: 0; }
 .site-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
@@ -169,7 +171,7 @@ pre code { background: none; padding: 0; }
 .series-toc a:hover { color: var(--series); }
 
 @media (max-width: 900px) {
-  .layout { padding: 0 16px 48px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "side" "main"; }
+  .layout { padding: 0 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "side" "main" "footer"; }
   .side { display: none; }
   .is-home .side { display: block; margin-bottom: 32px; }
   .profile-card { position: static; }
