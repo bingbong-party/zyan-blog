@@ -2,23 +2,24 @@
   _data/categories.yml 순서대로 분류 목록을 만듦. 등록 안 된 분류는 뒤에 붙임.
   결과: ordered_cats (카테고리 이름 배열), ordered_series (시리즈 정보 문서 배열)
 {% endcomment %}
+{% include visible.html %}
 {% assign reg = site.data.categories | default: empty %}
 {% assign ordered_cats = "" | split: "" %}
 {% assign ordered_series = "" | split: "" %}
 {% for e in reg %}
   {% if e.type == "series" %}
-    {% assign s = site.series_infos | where: "slug", e.name | first %}
+    {% assign s = visible_series | where: "slug", e.name | first %}
     {% if s %}{% assign ordered_series = ordered_series | push: s %}{% endif %}
   {% else %}
     {% assign ordered_cats = ordered_cats | push: e.name %}
   {% endif %}
 {% endfor %}
-{% assign used_cats = site.categories | sort %}
+{% assign used_cats = visible_posts | map: "categories" | uniq | sort %}
 {% for c in used_cats %}
-  {% unless ordered_cats contains c[0] %}{% assign ordered_cats = ordered_cats | push: c[0] %}{% endunless %}
+  {% unless ordered_cats contains c %}{% assign ordered_cats = ordered_cats | push: c %}{% endunless %}
 {% endfor %}
 {% assign reg_names = reg | map: "name" %}
-{% assign rest_series = site.series_infos | sort: "title" %}
+{% assign rest_series = visible_series | sort: "title" %}
 {% for s in rest_series %}
   {% unless reg_names contains s.slug %}{% assign ordered_series = ordered_series | push: s %}{% endunless %}
 {% endfor %}

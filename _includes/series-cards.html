@@ -4,7 +4,7 @@
 {% assign series_limit = include.limit | default: all_series.size %}
 <div class="series-grid">
   {% for s in all_series limit: series_limit %}
-    {% assign sp = site.posts | where: "series", s.slug %}
+    {% assign sp = visible_posts | where: "series", s.slug %}
     <a class="series-card" href="{{ s.url | relative_url }}">
       {% include status-badge.html status=s.status %}
       <h3>{{ s.title }}</h3>

@@ -1,6 +1,7 @@
 {% if page.series %}
+  {% include visible.html %}
   {% assign s = site.series_infos | where: "slug", page.series | first %}
-  {% assign sp = site.posts | where: "series", page.series | sort: "order", "last" %}
+  {% assign sp = visible_posts | where: "series", page.series | sort: "order", "last" %}
   {% if s %}
   <details class="series-box" open>
     <summary>

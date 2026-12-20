@@ -1,0 +1,13 @@
+{% comment %}
+  숨김(hide: true) 처리. 결과:
+  visible_series = 숨기지 않은 시리즈 정보 문서
+  visible_posts  = 숨기지 않은 글 (숨긴 시리즈에 속한 글도 뺌), 최신순
+{% endcomment %}
+{% assign visible_series = site.series_infos | where_exp: "s", "s.hide != true" %}
+{% assign hidden_series = site.series_infos | where: "hide", true | map: "slug" %}
+{% assign visible_posts = "" | split: "" %}
+{% for p in site.posts %}
+  {% if p.hide == true %}{% continue %}{% endif %}
+  {% if p.series and hidden_series contains p.series %}{% continue %}{% endif %}
+  {% assign visible_posts = visible_posts | push: p %}
+{% endfor %}

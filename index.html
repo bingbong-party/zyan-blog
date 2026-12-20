@@ -1,13 +1,14 @@
 ---
 layout: default
 ---
+{% include visible.html %}
 <h2 class="section-title first is-series">시리즈
-  {% if site.series_infos.size > 3 %}<a class="more more-series" href="{{ '/series/' | relative_url }}">all →</a>{% endif %}
+  {% if visible_series.size > 3 %}<a class="more more-series" href="{{ '/series/' | relative_url }}">all →</a>{% endif %}
 </h2>
 {% include series-cards.html limit=3 %}
 
 <h2 class="section-title">최근 글 <a class="more" href="{{ '/posts/' | relative_url }}">all →</a></h2>
 <ul class="post-rows">
-  {% for p in site.posts limit: 10 %}{% include post-row.html p=p %}{% endfor %}
+  {% for p in visible_posts limit: 10 %}{% include post-row.html p=p %}{% endfor %}
 </ul>
-{% if site.posts.size == 0 %}<p class="muted">아직 글이 없습니다.</p>{% endif %}
+{% if visible_posts.size == 0 %}<p class="muted">아직 글이 없습니다.</p>{% endif %}

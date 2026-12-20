@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-{% assign posts = site.posts | where: "series", page.slug | sort: "order", "last" %}
+{% include visible.html %}
+{% assign posts = visible_posts | where: "series", page.slug | sort: "order", "last" %}
 <article class="series-page">
   <p class="eyebrow">{% include status-badge.html status=page.status %}</p>
   <h1>{{ page.title }}</h1>

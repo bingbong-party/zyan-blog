@@ -1,6 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.hide == true %}<meta name="robots" content="noindex">{% endif %}
   {% seo %}
   {% feed_meta %}
   <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">

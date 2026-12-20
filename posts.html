@@ -10,7 +10,7 @@ permalink: /posts/
     <div class="chips">
       {% include taxonomy.html %}
       {% for name in ordered_cats %}
-        {% assign n = site.categories[name] | size %}
+        {% assign n = visible_posts | where_exp: "p", "p.categories contains name" | size %}
         <button type="button" class="chip" aria-pressed="false" data-filter="cat:{{ name }}">{{ name }} <small>{{ n }}</small></button>
       {% endfor %}
     </div>
@@ -18,7 +18,7 @@ permalink: /posts/
   <div class="filter-row">
     <div class="chips">
       {% for s in ordered_series %}
-        {% assign n = site.posts | where: "series", s.slug %}
+        {% assign n = visible_posts | where: "series", s.slug %}
         <button type="button" class="chip chip-series" aria-pressed="false" data-filter="series:{{ s.slug }}">{{ s.title }} <small>{{ n.size }}</small></button>
       {% endfor %}
     </div>
@@ -28,7 +28,7 @@ permalink: /posts/
 <p class="list-count"><span id="filter-count"></span></p>
 
 <ul class="post-rows" id="post-rows">
-  {% for p in site.posts %}{% include post-row.html p=p %}{% endfor %}
+  {% for p in visible_posts %}{% include post-row.html p=p %}{% endfor %}
 </ul>
 <p class="muted" id="empty" hidden>선택한 분류에는 아직 글이 없어요.</p>
 

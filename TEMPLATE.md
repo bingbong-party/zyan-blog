@@ -5,6 +5,7 @@ categories: [카테고리]
 # series: homepage-growth   # 시리즈 글이면 _series_infos/ 파일 이름(확장자 빼고)
 # order: 1                  # 시리즈 안에서 몇 번째 글인지
 # updated: 2026-12-20   # 내용을 크게 고쳤을 때만 적기 (선택)
+# hide: true                # 목록·시리즈 어디에도 안 보이게 숨기기
 ---
 
 ## 오늘 배운 것

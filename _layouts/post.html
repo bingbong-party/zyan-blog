@@ -4,7 +4,8 @@ layout: default
 {% comment %} 이전/다음 글은 시리즈 글에만, 같은 시리즈 안에서 order 순서로 {% endcomment %}
 {% assign prev = nil %}{% assign next = nil %}
 {% if page.series %}
-  {% assign sp = site.posts | where: "series", page.series | sort: "order", "last" %}
+  {% include visible.html %}
+  {% assign sp = visible_posts | where: "series", page.series | sort: "order", "last" %}
   {% for p in sp %}
     {% if p.url == page.url %}
       {% assign i_prev = forloop.index0 | minus: 1 %}
