@@ -1,4 +1,4 @@
-{% comment %} 글 상세 왼쪽 목차. 본문의 h2/h3 제목으로 자동 생성. 제목이 없으면 목차 없이 본문이 전체 너비 {% endcomment %}
+{% comment %} 글 상세 왼쪽 목차. 맨 위는 글 제목, 그 아래 본문의 h2/h3 제목으로 자동 생성 {% endcomment %}
 <nav class="toc" aria-label="목차" hidden>
   <p class="toc-label">목차</p>
   <ol id="toc-list"></ol>
@@ -7,9 +7,9 @@
 (function () {
   var nav = document.currentScript.previousElementSibling;
   function build() {
+    var title = document.querySelector('.post h1');
     var heads = Array.prototype.slice.call(document.querySelectorAll('.post .content h2, .post .content h3'));
-    var layout = document.querySelector('.layout');
-    if (!heads.length) { layout.classList.add('no-toc'); return; }
+    if (title) { title.id = title.id || 'top'; heads.unshift(title); }
     var list = nav.querySelector('#toc-list'), used = {};
     heads.forEach(function (h, i) {
       var id = h.id || 'h-' + i;
