@@ -6,12 +6,7 @@
 #                    시리즈 제목·설명·상태는 _series_infos/이름.md 에 적습니다.
 # - 여기 없는 분류를 글에 쓰면 목록 맨 뒤에 자동으로 붙습니다.
 
-- name: 공부
+- name: 쟌쟌한 일상
   type: category
-- name: 일상
-  type: category
-- name: 기록
-  type: category
-
 - name: homepage-growth
   type: series
