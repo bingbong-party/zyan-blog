@@ -127,7 +127,7 @@ pre code { background: none; padding: 0; }
 .chip-series { color: var(--fg); }
 .chip-series:hover { border-color: var(--series); }
 .chip-series.is-active { background: var(--series); border-color: var(--series); color: var(--bg); }
-.list-count { margin: 0 0 6px; text-align: right; color: var(--muted); font-size: .85rem; }
+.list-count { margin: 0 0 6px; text-align: left; color: var(--muted); font-size: .85rem; }
 @media (max-width: 640px) {
   .filter-row { flex-direction: column; gap: 6px; }
 }
