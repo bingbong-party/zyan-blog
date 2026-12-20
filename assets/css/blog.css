@@ -90,6 +90,7 @@ pre code { background: none; padding: 0; }
 .profile-card .name { margin: 12px 0 6px; font-size: 1.35rem; }
 .profile-card .bio { margin: 0 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
 .profile-card .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; }
+.profile-card .links .text { color: var(--muted); }
 
 /* 글 한 줄: (뱃지) 제목 ……… 날짜 */
 .post-rows { list-style: none; padding: 0; margin: 0; }

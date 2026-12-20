@@ -7,6 +7,9 @@
   <h2 class="name">{{ pr.name }}</h2>
   {% if pr.bio %}<p class="bio">{{ pr.bio | strip | newline_to_br }}</p>{% endif %}
   <ul class="links">
-    {% for l in pr.links %}{% if l.url and l.url != "" %}<li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a></li>{% endif %}{% endfor %}
+    {% for l in pr.links %}
+      {% if l.url and l.url != "" %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
+      {% else %}<li class="text">{{ l.label }}</li>{% endif %}
+    {% endfor %}
   </ul>
 </aside>
