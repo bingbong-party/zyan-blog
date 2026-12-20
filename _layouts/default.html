@@ -10,7 +10,7 @@
         <a href="{{ '/posts/' | relative_url }}">전체 글</a>
       </nav>
     </header>
-    <div class="side">{% include profile.html %}</div>
+    <div class="side">{% if page.layout == 'post' %}{% include toc.html %}{% else %}{% include profile.html %}{% endif %}</div>
     <main>
       {{ content }}
     </main>

@@ -1,0 +1,36 @@
+{% comment %} 글 상세 왼쪽 목차. 본문의 h2/h3 제목으로 자동 생성. 제목이 없으면 목차 없이 본문이 전체 너비 {% endcomment %}
+<nav class="toc" aria-label="목차" hidden>
+  <p class="toc-label">목차</p>
+  <ol id="toc-list"></ol>
+</nav>
+<script>
+(function () {
+  var nav = document.currentScript.previousElementSibling;
+  function build() {
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.post .content h2, .post .content h3'));
+    var layout = document.querySelector('.layout');
+    if (!heads.length) { layout.classList.add('no-toc'); return; }
+    var list = nav.querySelector('#toc-list'), used = {};
+    heads.forEach(function (h, i) {
+      var id = h.id || 'h-' + i;
+      while (used[id] || (document.getElementById(id) && document.getElementById(id) !== h)) id = id + '-' + i;
+      used[id] = true; h.id = id;
+      var li = document.createElement('li');
+      li.className = 'toc-' + h.tagName.toLowerCase();
+      var a = document.createElement('a');
+      a.href = '#' + id; a.textContent = h.textContent; a.dataset.trunc = '';
+      li.appendChild(a); list.appendChild(li);
+    });
+    nav.hidden = false;
+    var links = list.querySelectorAll('a');
+    function onScroll() {
+      var cur = 0;
+      heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 100) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-current', i === cur); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+</script>
