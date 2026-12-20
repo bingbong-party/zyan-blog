@@ -2,7 +2,7 @@
 <html lang="{{ site.lang | default: 'ko' }}">
 {% include head.html %}
 <body>
-  <div class="layout{% if page.url == '/' %} is-home{% endif %}">
+  <div class="layout{% if page.url == '/' %} is-home{% endif %}{% if page.layout == 'post' %} is-post{% endif %}">
     <header class="site-header">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <nav>

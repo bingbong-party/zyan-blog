@@ -19,6 +19,9 @@ a:hover { text-decoration: underline; }
 .layout { max-width: 1380px; margin: 0 auto; padding: 0 32px; display: grid; column-gap: 28px;
   grid-template-columns: 300px minmax(0, 1fr);
   grid-template-areas: "header header" "side main"; padding-bottom: 64px; }
+/* 글 상세: 프로필 카드 숨기고 본문이 전체 너비 */
+.layout.is-post { grid-template-areas: "header header" "main main"; }
+.is-post .side { display: none; }
 .site-header { grid-area: header; }
 .side { grid-area: side; }
 main { grid-area: main; min-width: 0; }
