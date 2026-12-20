@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign posts = site.posts | where: "series", page.slug | sort: "order", "last" %}
 <article class="series-page">
-  <p class="eyebrow">시리즈 {% include status-badge.html status=page.status %}</p>
+  <p class="eyebrow">{% include status-badge.html status=page.status %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
 
