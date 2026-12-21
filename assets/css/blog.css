@@ -4,7 +4,7 @@
   --accent: #cfcfcf; --code-bg: #1c1c1c; --text: #c4c4c4; --surface: transparent;
   --series: #7aa2ff; --series-bg: rgba(122, 162, 255, .14); --cat-bg: rgba(255, 255, 255, .08); --quote: #9a9a9a;
   --hl-k: #e48ab8; --hl-s: #8fd6a6; --hl-m: #e3a96b; --hl-f: #8ab4f0;
-  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: ui-monospace, "D2Coding", Consolas, monospace;
   color-scheme: dark;
 }
