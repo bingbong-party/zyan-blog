@@ -28,7 +28,9 @@ layout: default
   </header>
   {% include series-box.html %}
   <div class="content">
-    {{ content }}
+    {% comment %} md 편집기용 사진 경로(../assets/…)를 사이트 주소로 바꿈 {% endcomment %}
+    {% capture asset_src %}src="{{ '/assets/' | relative_url }}{% endcapture %}
+    {{ content | replace: 'src="../assets/', asset_src | replace: 'src="assets/', asset_src }}
   </div>
   {% if prev or next %}
   <nav class="pager">
