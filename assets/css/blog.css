@@ -55,6 +55,11 @@ main { grid-area: main; min-width: 0; }
 .content h3 { margin-top: 1.8em; }
 .content img { display: block; max-width: 60%; height: auto; margin: 0 auto; }
 @media (max-width: 640px) { .content img { max-width: 100%; } }
+.content img.can-zoom { cursor: zoom-in; }
+.img-zoom { max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; padding: 0; border: 0; background: transparent; cursor: zoom-out; }
+.img-zoom[open] { display: flex; }
+.img-zoom::backdrop { background: rgba(0, 0, 0, .85); }
+.img-zoom img { margin: auto; max-width: 96vw; max-height: 94vh; }
 .content blockquote { margin: 1em 0; padding: 2px 16px; border-left: 4px solid var(--quote); color: var(--muted); }
 .content table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
 .content th, .content td { border: 1px solid var(--line); padding: 6px 10px; background: var(--surface); }

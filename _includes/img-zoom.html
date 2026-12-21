@@ -1,0 +1,21 @@
+{% comment %} 본문 사진을 누르면 크게 보기. 아무 데나 누르거나 Esc로 닫음. 링크가 걸린 사진은 제외 {% endcomment %}
+<dialog class="img-zoom" aria-label="사진 크게 보기"><img alt=""></dialog>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling, big = box.querySelector('img');
+  if (!box.showModal) return;
+  document.querySelectorAll('.post .content img').forEach(function (img) {
+    if (img.closest('a')) return;
+    img.classList.add('can-zoom');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + ' ' : '') + '크게 보기');
+    function open() { big.src = img.currentSrc || img.src; big.alt = img.alt; box.showModal(); }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+  box.addEventListener('click', function () { box.close(); });
+})();
+</script>
