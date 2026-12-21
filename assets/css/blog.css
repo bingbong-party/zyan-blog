@@ -53,7 +53,7 @@ main { grid-area: main; min-width: 0; }
 .content h1, .content h2, .content h3, .content h4, .content strong { color: var(--fg); }
 .content h2 { margin-top: 2.2em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .content h3 { margin-top: 1.8em; }
-.content img { max-width: 75%; height: auto; }
+.content img { display: block; max-width: 60%; height: auto; margin: 0 auto; }
 @media (max-width: 640px) { .content img { max-width: 100%; } }
 .content blockquote { margin: 1em 0; padding: 2px 16px; border-left: 4px solid var(--quote); color: var(--muted); }
 .content table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
