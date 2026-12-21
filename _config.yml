@@ -42,7 +42,7 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
-  hard_wrap: false
+  hard_wrap: true    # 엔터 한 번도 줄바꿈으로 (옵시디언과 같게)
 
 plugins:
   - jekyll-feed
