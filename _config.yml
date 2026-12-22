@@ -17,6 +17,9 @@ profile:
     - label: Portfolio
       url: https://drive.google.com/file/d/1SCwqgtifxkyhXRmvSbbThO0cycyOYnr9/view?usp=sharing
 
+# 방문 집계: GoatCounter 코드 (비우면 집계 안 함). 로컬(localhost) 방문은 자동으로 빠짐
+goatcounter: zyan
+
 # GitHub Pages 주소
 #  - 저장소 이름이 <아이디>.github.io 이면 baseurl: ""
 #  - 다른 이름(예: study-blog)이면 baseurl: "/study-blog"
